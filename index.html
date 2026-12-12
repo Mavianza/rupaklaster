@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RupaKlaster</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="web/core.js"></script>
+  <script defer src="web/plot.js"></script>
+  <script defer src="web/app.js"></script>
+</head>
+<body>
+  <header class="mast"><div class="shell mast-inner"><strong>RupaKlaster</strong><span>K-means · dua fitur numerik</span></div></header>
+  <main class="shell">
+    <header class="intro">
+      <div><h1>Eksplorasi klaster</h1><p>Amati pengaruh jumlah kelompok dan skala fitur terhadap hasil K-means.</p></div>
+      <button type="button" id="example">Muat contoh</button>
+    </header>
+    <div class="workspace">
+      <section class="panel editor" aria-labelledby="editor-title">
+        <h2 id="editor-title">Dataset</h2>
+        <form id="model" novalidate>
+          <div class="input-label">
+            <label for="csv">Isi CSV</label>
+            <input id="file" type="file" accept=".csv,text/csv" hidden>
+            <button type="button" id="open-file">Buka CSV</button>
+          </div>
+          <textarea id="csv" rows="10" spellcheck="false" placeholder="id,x,y&#10;S01,2,15&#10;S02,4,20"></textarea>
+          <p class="help">Header id,x,y · pemisah koma · desimal titik · hingga 300 baris.</p>
+          <div class="settings">
+            <div><label for="k">Jumlah klaster (k)</label><input type="number" id="k" min="1" max="8" step="1" value="3"></div>
+            <div><label for="scale">Skala fitur</label><select id="scale"><option value="standard">Z-score</option><option value="raw">Skala asli</option></select></div>
+          </div>
+          <button type="submit" class="primary" id="solve">Jalankan K-means</button>
+          <p id="status" class="status" role="status">Dataset dan pengaturan disimpan lokal setelah berhasil dihitung.</p>
+        </form>
+      </section>
+      <section class="panel analysis" aria-labelledby="result-title">
+        <div class="panel-head"><h2 id="result-title">Hasil pengelompokan</h2><button type="button" id="download" disabled>Unduh semua CSV</button></div>
+        <div id="empty" class="empty"><strong>Belum ada hasil</strong><p>Muat contoh atau isi CSV, pilih jumlah klaster, lalu jalankan K-means.</p></div>
+        <div id="results" hidden>
+          <div class="summary" id="summary"></div>
+          <dl class="metrics"><div><dt>Titik data</dt><dd id="total"></dd></div><div><dt>Iterasi</dt><dd id="rounds"></dd></div><div><dt>WCSS (inertia)</dt><dd id="inertia"></dd></div></dl>
+          <section class="block graph" aria-labelledby="graph-title">
+            <div class="graph-head"><h3 id="graph-title">Sebaran titik</h3><div class="filter"><label for="group">Sorot</label><select id="group" disabled><option value="0">Semua klaster</option></select></div></div>
+            <canvas id="canvas" role="img" aria-label="Sebaran data x dan y dengan centroid bertanda lingkaran"></canvas>
+            <div id="legend" class="legend"></div>
+            <p class="help">Sumbu memakai nilai asli. Titik berlingkaran menandai centroid.</p>
+            <p class="help" id="axis-note" hidden></p>
+            <p id="constants" class="help" hidden></p>
+          </section>
+          <section class="block" aria-labelledby="center-title">
+            <h3 id="center-title">Centroid dan anggota</h3>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Tabel centroid"><table><thead><tr><th>Klaster</th><th>Anggota</th><th>x</th><th>y</th><th>Seed awal</th></tr></thead><tbody id="centers"></tbody></table></div>
+          </section>
+          <details class="block"><summary>Jejak iterasi</summary><p class="help">WCSS adalah jumlah kuadrat jarak dalam skala fitur yang dipilih.</p><div class="table-wrap" tabindex="0" role="region" aria-label="Tabel iterasi"><table><thead><tr><th>Iterasi</th><th>WCSS</th><th>Perubahan</th><th>Isi ulang klaster kosong</th></tr></thead><tbody id="history"></tbody></table></div></details>
+          <details class="block"><summary>Daftar data dan jarak centroid</summary><div class="table-wrap" tabindex="0" role="region" aria-label="Tabel data"><table><thead><tr><th>ID</th><th>x</th><th>y</th><th>Klaster</th><th>Jarak</th></tr></thead><tbody id="assignments"></tbody></table></div></details>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
